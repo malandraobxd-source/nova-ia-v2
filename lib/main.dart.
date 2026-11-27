@@ -52,7 +52,10 @@ class HomeScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 8),
-              const Text('Sua inteligência. Sem limites.'),
+              const Text(
+                'Sua inteligência. Sem limites.',
+                style: TextStyle(fontSize: 16),
+              ),
               const SizedBox(height: 35),
               const Icon(
                 Icons.mic,
@@ -60,7 +63,10 @@ class HomeScreen extends StatelessWidget {
                 color: Color(0xFF00BFFF),
               ),
               const SizedBox(height: 12),
-              const Text('Toque para começar'),
+              const Text(
+                'Toque para começar',
+                style: TextStyle(fontSize: 16),
+              ),
             ],
           ),
         ),
