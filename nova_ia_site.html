@@ -33,7 +33,6 @@ document.getElementById('clear').onclick=()=>{chat.innerHTML='';chat.appendChild
 const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
 document.getElementById('mic').onclick=()=>{if(!Speech){document.getElementById('voiceStatus').textContent='Reconhecimento de voz não suportado neste navegador. Tente Chrome ou Edge.';return}let r=new Speech();r.lang='pt-BR';r.interimResults=false;r.onresult=e=>{input.value=e.results[0][0].transcript;input.focus()};r.onerror=()=>document.getElementById('voiceStatus').textContent='Não foi possível acessar o microfone. Verifique a permissão do navegador.';r.start();document.getElementById('voiceStatus').textContent='Escutando… fale agora.'};
 </script>
-<script>
 const campo = document.querySelector("input");
 const botao = document.querySelector("button");
 
@@ -47,4 +46,4 @@ if (campo) {
     }
   });
 }
-</body></html>
+<script></body></html>
