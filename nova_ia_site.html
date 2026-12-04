@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVA IA</title>
+<style>
+:root{--bg:#060a13;--panel:#0b1424;--cyan:#00b8ff;--text:#eaf6ff;--muted:#91a8bf}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#10243b 0,#060a13 55%);color:var(--text);font:16px system-ui,Segoe UI,sans-serif;display:grid;place-items:center;padding:22px}
+.app{width:min(900px,100%);height:min(780px,92vh);border:1px solid #16415e;border-radius:22px;background:rgba(7,14,25,.92);box-shadow:0 0 45px #00aaff18;display:flex;flex-direction:column;overflow:hidden}
+header{padding:22px 26px;border-bottom:1px solid #16324a;display:flex;align-items:center;gap:15px}
+.logo{width:48px;height:48px;border:1px solid var(--cyan);border-radius:15px;display:grid;place-items:center;color:var(--cyan);font-size:25px;box-shadow:0 0 18px #00b8ff35}
+h1{margin:0;font-size:23px;letter-spacing:4px}header small{color:var(--muted)}.status{margin-left:auto;color:#69f4bd;font-size:12px}
+main{flex:1;overflow:auto;padding:26px;display:flex;flex-direction:column;gap:14px}
+.welcome{text-align:center;margin:auto;max-width:540px}.orb{font-size:54px;color:var(--cyan);filter:drop-shadow(0 0 14px #00b8ff);margin-bottom:10px}.welcome h2{letter-spacing:2px;margin:8px}.welcome p{color:var(--muted);line-height:1.6}
+.msg{max-width:80%;padding:13px 16px;border-radius:15px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.bot{align-self:flex-start;background:#0d1d30;border:1px solid #173d58}.user{align-self:flex-end;background:#073653;border:1px solid #087eae}
+footer{padding:18px;border-top:1px solid #16324a;background:#08111e}.composer{display:flex;gap:10px}.composer input{min-width:0;flex:1;background:#050b14;border:1px solid #1c4260;border-radius:13px;padding:15px;color:white;outline:none}.composer input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #00b8ff18}
+button{border:1px solid #087eae;background:#06283d;color:#dff7ff;border-radius:12px;padding:12px 16px;cursor:pointer;font-weight:600}button:hover{background:#0b3d59}button.primary{background:var(--cyan);color:#00111b;border-color:var(--cyan)}.tools{display:flex;justify-content:space-between;gap:10px;margin-top:12px;color:var(--muted);font-size:12px;align-items:center}.tools button{font-size:12px;padding:8px 11px}.note{font-size:11px;color:#7890a8;margin-top:10px}
+@media(max-width:560px){.app{height:94vh}header{padding:16px}main{padding:16px}.msg{max-width:94%}.composer{flex-wrap:wrap}.composer input{flex-basis:100%}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="logo">✦</div><div><h1>NOVA IA</h1><small>Assistente pessoal • Interface experimental</small></div><div class="status">● ONLINE LOCAL</div></header>
+<main id="chat"><section class="welcome" id="welcome"><div class="orb">◉</div><h2>Como posso ajudar?</h2><p>Digite uma mensagem abaixo. Esta é a interface inicial da NOVA IA, pronta para personalizar e conectar a um serviço de inteligência artificial.</p></section></main>
+<footer><div class="composer"><input id="input" placeholder="Escreva sua mensagem para a NOVA..." autocomplete="off"><button class="primary" id="send">Enviar</button><button id="mic" title="Ditado por voz">🎙️</button></div><div class="tools"><span id="voiceStatus">Ditado por voz: disponível em navegadores compatíveis.</span><button id="clear">Limpar conversa</button></div><div class="note">Protótipo de interface: ainda não está conectado a um modelo de IA. O microfone usa reconhecimento de fala do navegador, quando suportado.</div></footer>
+</div>
+<script>
+const chat=document.getElementById('chat'), input=document.getElementById('input'), welcome=document.getElementById('welcome');
+function add(text,who){if(welcome)welcome.remove();let d=document.createElement('div');d.className='msg '+who;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+function send(){let t=input.value.trim();if(!t)return;add(t,'user');input.value='';add('Mensagem recebida na interface. Para a NOVA responder com inteligência real, precisamos conectar esta página a uma API ou backend seguro.','bot')}
+document.getElementById('send').onclick=send;input.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+document.getElementById('clear').onclick=()=>{chat.innerHTML='';chat.appendChild(Object.assign(document.createElement('section'),{className:'welcome',id:'welcome',innerHTML:'<div class="orb">◉</div><h2>Como posso ajudar?</h2><p>Digite uma mensagem abaixo.</p>'})};
+const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+document.getElementById('mic').onclick=()=>{if(!Speech){document.getElementById('voiceStatus').textContent='Reconhecimento de voz não suportado neste navegador. Tente Chrome ou Edge.';return}let r=new Speech();r.lang='pt-BR';r.interimResults=false;r.onresult=e=>{input.value=e.results[0][0].transcript;input.focus()};r.onerror=()=>document.getElementById('voiceStatus').textContent='Não foi possível acessar o microfone. Verifique a permissão do navegador.';r.start();document.getElementById('voiceStatus').textContent='Escutando… fale agora.'};
+</script>
+</body></html>
