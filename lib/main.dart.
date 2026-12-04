@@ -1,1 +1,46 @@
-import 'package:flutter/material.dart'; void main() { runApp(const NovaIA()); } class NovaIA extends StatelessWidget { const NovaIA({super.key}); @override Widget build(BuildContext context { return MaterialApp( debugShowCheckedModeBanner: false, home: const Scaffold( body: Center( child: Text('NOVA IA funcionando'), ), ), ); }}
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const NovaIA());
+}
+
+class NovaIA extends StatelessWidget {
+  const NovaIA({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'NOVA IA',
+      theme: ThemeData(
+        brightness: Brightness.dark,
+        primaryColor: const Color(0xFF00B4FF),
+        scaffoldBackgroundColor: const Color(0xFF07111F),
+      ),
+      home: const NovaHome(),
+    );
+  }
+}
+
+class NovaHome extends StatelessWidget {
+  const NovaHome({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('NOVA IA'),
+        backgroundColor: const Color(0xFF07111F),
+      ),
+      body: const Center(
+        child: Text(
+          'NOVA IA funcionando!',
+          style: TextStyle(
+            fontSize: 24,
+            color: Color(0xFF00B4FF),
+          ),
+        ),
+      ),
+    );
+  }
+}
