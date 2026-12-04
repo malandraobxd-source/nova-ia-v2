@@ -1,1 +1,1 @@
-import 'package:flutter/material.dart'; void main() { runApp(const NovaIA()); } class NovaIA extends StatelessWidget { const NovaIA({super.key});
+import 'package:flutter/material.dart'; void main() { runApp(const NovaIA()); } class NovaIA extends StatelessWidget { const NovaIA({super.key}); @override Widget build(BuildContext context { return MaterialApp( debugShowCheckedModeBanner: false, home: const Scaffold( body: Center( child: Text('NOVA IA funcionando'), ), ), ); }}
